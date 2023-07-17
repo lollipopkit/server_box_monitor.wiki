@@ -25,6 +25,10 @@ There are many ways to install:
         restart: unless-stopped
         volumes:
           - ./config:/root/.config/server_box
+        environment:
+          - TZ=Asia/Shanghai
+          # Uncomment the following line to customize the listening address
+          # - SBM_ADDR=0.0.0.0:3770
         ports:
           - 3770:3770
     ```
