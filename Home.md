@@ -2,47 +2,63 @@ English | [简体中文](主页)
 
 
 In order to make full use of the functions of this project, you need to take the following steps:
-- [Install](#install)
+- [Welcome](#welcome)
 - [Config](#config)
   - [Server end](#server-end)
-    - [Running continuously：](#running-continuously)
-    - [App config](#app-config)
+    - [Docker compose](#docker-compose)
+      - [Install and run](#install-and-run)
+      - [Update](#update)
+    - [Executable](#executable)
+      - [Install](#install)
+      - [Running continuously：](#running-continuously)
+      - [Update](#update-1)
+    - [Confirm running](#confirm-running)
+    - [Server config](#server-config)
   - [App](#app)
     - [iOS Push](#ios-push)
     - [iOS Home Widget](#ios-home-widget)
 
 
-## Install
-There are many ways to install:
-- `Docker`:
-  - (Recomended) Docker compose
-    ```yaml
-    version: "3.0"
-    services:
-      srvbox:
-        image: lollipopkit/srvbox_monitor:latest
-        container_name: srvbox
-        restart: unless-stopped
-        volumes:
-          - ./config:/root/.config/server_box
-        environment:
-          - TZ=Asia/Shanghai
-          # Uncomment the following line to customize the listening address
-          # - SBM_ADDR=0.0.0.0:3770
-        ports:
-          - 3770:3770
-    ```
-  - Or `docker run -d --name srvbox -v ./config:/root/.config/server_box lollipopkit/srvbox_monitor:latest`
-  - (Optional) If you need to **update** it, `docker rm srvbox -f && docker rmi lollipopkit/srvbox_monitor:latest` to delete old image. And then run the command above.
-- Executable.
-  - If you have `go` installed, you can run `go install github.com/lollipopkit/server_box_monitor@latest`
-  - If you don't have `go` installed, you can download the binary from [release page](https://github.com/lollipopkit/server_box_monitor/releases)
+## Welcome
+There are many ways:
+- (Recomended) [Docker compose](#docker-compose)
+- [Executable](#executable)
 
 ## Config
 
 ### Server end
 
-#### Running continuously：
+#### Docker compose
+
+##### Install and run
+```yaml
+version: "3.0"
+services:
+  srvbox:
+    image: lollipopkit/srvbox_monitor:latest
+    container_name: srvbox
+    volumes:
+      - ./config:/root/.config/server_box
+    environment:
+      - TZ=Asia/Shanghai
+      # Custom listen address
+      # - SBM_ADDR=0.0.0.0:3770
+    ports:
+      - 3770:3770
+```
+Choose a directory you like, write the above content into `docker-compose.yml` and run `docker-compose up -d`.
+
+##### Update
+- `docker rm srvbox -f && docker rmi lollipopkit/srvbox_monitor:latest` to delete old image. 
+- `docker-compose up -d` to run with new image.
+
+#### Executable
+
+##### Install
+- If you have `go` installed, you can run `go install github.com/lollipopkit/server_box_monitor@latest`
+- If you don't have `go` installed, you can download the binary from [release page](https://github.com/lollipopkit/server_box_monitor/releases)
+
+##### Running continuously：
 If you are using the executable file, you probably want it to run continuously. It is recommended to use `systemd`:
 - Example (Read comment!)：
   ```conf
@@ -73,7 +89,19 @@ If you are using the executable file, you probably want it to run continuously. 
   - Uncomment `User` in the file
   - Run `systemctl enable --now srvbox`
 
-#### App config
+##### Update
+You need manually update the executable file.
+
+#### Confirm running
+Before the next section, you need to confirm that the service is running, you can confirm it in the following ways:
+- If you are using `Docker`: `docker logs srvbox`
+- If you are using `systemd`: such as `systemctl status srvbox`
+- Web access `http://DEVICE_IP:3770` (If you have modified the listening address, please replace it yourself)
+
+If there is a display similar to the below, it means that the service has been successfully started and you can continue to the next step.
+![Web display](imgs/docker_suc.png)
+
+#### Server config
 
 Different installation methods, the configuration file is in different paths:
 - Executable: `~/.config/server_box/config.json`
@@ -243,6 +271,7 @@ In order to use App push, you need to get a Token in the App, you can find it in
      -  `caddy` will automatically configure https:
         ```
         # Make sure your domain name has been resolved to the target server, and replace the domain name below with your domain name
+        # And replace DEVICE_IP with the IP of your server, if you install it on "localhost", please use 127.0.0.1
         server1.srvbox.example.com {
               reverse_proxy 127.0.0.1:3770
         }
