@@ -43,6 +43,10 @@ services:
       - TZ=Asia/Shanghai
       # Custom listen address
       # - SBM_ADDR=0.0.0.0:3770
+      # TLS Cert
+      # - SBM_TLS_CRT=/root/.config/server_box/cert.pem
+      # TLS Key
+      # - SBM_TLS_KEY=/root/.config/server_box/key.pem
     ports:
       - 3770:3770
 ```
