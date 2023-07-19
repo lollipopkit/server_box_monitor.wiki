@@ -17,6 +17,7 @@ In order to make full use of the functions of this project, you need to take the
   - [App](#app)
     - [iOS Push](#ios-push)
     - [iOS Home Widget](#ios-home-widget)
+    - [Android home widget](#android-home-widget)
 
 
 ## Welcome
@@ -287,3 +288,15 @@ In order to use App push, you need to get a Token in the App, you can find it in
 Attention:
 - You can repeat the above steps to add multiple widgets, each widget can use a different link, which can display the status of different servers.
 - Because of iOS restrictions, the fastest refresh rate is half an hour
+
+#### Android home widget
+1. Add home widget
+2. Remember the `ID` display on the widget
+3. Open the app settings page, click `Config home widget link`
+4. Input with this format `{"ID1": "URL1", "ID2": "URL2"}`
+   - eg: `{"17": "https://example.com/status"}`
+5. Save
+6. Back to home screen, and click the widget to refresh.
+
+Attention：
+- You can repeat the above steps to add multiple widgets, each widget can use a different link, which can display the status of different servers. You need to config urls (Step 4) likes: `{"17": "https://example.com/status", "18": "https://xxx.xx/status"}`
