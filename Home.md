@@ -10,7 +10,7 @@ In order to make full use of the functions of this project, you need to take the
       - [Update](#update)
     - [Executable](#executable)
       - [Install](#install)
-      - [Running continuously：](#running-continuously)
+      - [Running continuously](#running-continuously)
       - [Update](#update-1)
     - [Confirm running](#confirm-running)
     - [Server config](#server-config)
@@ -51,11 +51,11 @@ services:
     ports:
       - 3770:3770
 ```
-Choose a directory you like, write the above content into `docker-compose.yml` and run `docker-compose up -d`.
+Choose a directory you like, write the above content into `docker-compose.yml` and run `docker compose up -d`.
 
 ##### Update
 - `docker rm srvbox -f && docker rmi lollipopkit/srvbox_monitor:latest` to delete old image. 
-- `docker-compose up -d` to run with new image.
+- `docker compose up -d` to run with new image.
 
 #### Executable
 
@@ -63,7 +63,7 @@ Choose a directory you like, write the above content into `docker-compose.yml` a
 - If you have `go` installed, you can run `go install github.com/lollipopkit/server_box_monitor@latest`
 - If you don't have `go` installed, you can download the binary from [release page](https://github.com/lollipopkit/server_box_monitor/releases)
 
-##### Running continuously：
+##### Running continuously
 If you are using the executable file, you probably want it to run continuously. It is recommended to use `systemd`:
 - Example (Read comment!)：
   ```conf
@@ -124,8 +124,8 @@ Here is a complete example of the server configuration, you need to modify it ac
     // Rate limiter for msg push
     // eg: 3/1m (3 times every minute), 1/10s (1 time every 10 seconds)
     "rate": "1/10s",
-    // Name of this host
-	"name": "Server 1",
+    // Name of this server
+    "name": "Server 1",
     // Check rules
     //
     // Type: 
@@ -198,6 +198,7 @@ Here is a complete example of the server configuration, you need to modify it ac
     //
     // Format args:
     // "{{msg}}" will be replaced with the message of the check result
+    // "{{name}}" will be replaced with the name of the server
     "pushes": [
         {
             // This is a example for QQ Group message
@@ -219,7 +220,7 @@ Here is a complete example of the server configuration, you need to modify it ac
                     "action": "send_group_msg",
                     "params": {
                         "group_id": 123456789,
-                        "message": "Server name\n{{msg}}"
+                        "message": "{{name}}\n{{msg}}"
                     }
                 },
                 // Check push is successful or not:
@@ -237,7 +238,7 @@ Here is a complete example of the server configuration, you need to modify it ac
                 "name": "ServerBox iOS App",
                 // You can get it from settings page of ServerBox iOS app
                 "token": "YOUR_TOKEN",
-                "title": "Server name",
+                "title": "{{name}}",
                 "content": "{{msg}}",
                 "body_regex": ".*",
                 "code": 200
@@ -249,7 +250,7 @@ Here is a complete example of the server configuration, you need to modify it ac
                 "name": "ServerChan",
                 // Details please refer to https://sct.ftqq.com/
                 "sckey": "YOUR_SCKEY",
-                "title": "Server Notification",
+                "title": "{{name}}",
                 "desp": "{{msg}}",
                 "body_regex": ".*",
                 "code": 200
