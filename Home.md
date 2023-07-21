@@ -117,10 +117,9 @@ Here is a complete example of the server configuration, you need to modify it ac
 {
     "version": 2,
     // Interval of checking
-    // Valid formats: 1s 1m 1h
-    // Default: 30s
-    // Values less than 10s will be ignored
-    "interval": "1m",
+    // Default: 7s
+    // Values greater than 10s will be ignored
+    "interval": "7s",
     // Rate limiter for msg push
     // eg: 3/1m (3 times every minute), 1/10s (1 time every 10 seconds)
     "rate": "1/10s",
