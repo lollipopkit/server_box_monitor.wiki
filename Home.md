@@ -202,8 +202,8 @@ Here is a complete example of the server configuration, you need to modify it ac
         {
             // This is a example for QQ Group message
             "type": "webhook",
+            "name": "QQ Group",
             "iface": {
-                "name": "QQ Group",
                 // Webhook url
                 "url": "http://localhost:5700",
                 // Headers for the request
@@ -233,8 +233,8 @@ Here is a complete example of the server configuration, you need to modify it ac
         },
         {
             "type": "ios",
+            "name": "ServerBox iOS App",
             "iface": {
-                "name": "ServerBox iOS App",
                 // You can get it from settings page of ServerBox iOS app
                 "token": "YOUR_TOKEN",
                 "title": "{{name}}",
@@ -245,12 +245,28 @@ Here is a complete example of the server configuration, you need to modify it ac
         },
         {
             "type": "server_chan",
+            "name": "ServerChan",
             "iface": {
-                "name": "ServerChan",
                 // Details please refer to https://sct.ftqq.com/
                 "sckey": "YOUR_SCKEY",
                 "title": "{{name}}",
                 "desp": "{{msg}}",
+                "body_regex": ".*",
+                "code": 200
+            }
+        },
+        {
+            "type": "bark",
+            "name": "Bark",
+            "iface": {
+                // Details: https://github.com/Finb/Bark
+
+                // Default https://api.day.app
+                "server": "",
+                "key": "YOUR KEY",
+                "title": "{{name}} 提示",
+                "body": "{{msg}}",
+                "level": "timeSensitive",
                 "body_regex": ".*",
                 "code": 200
             }
