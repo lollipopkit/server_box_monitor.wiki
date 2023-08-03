@@ -22,7 +22,7 @@ In order to make full use of the functions of this project, you need to take the
 
 ## Welcome
 There are many ways:
-- (Recomended) [Docker compose](#docker-compose)
+- [Docker compose](#docker-compose)
 - [Executable](#executable)
 
 ## Config
@@ -38,6 +38,7 @@ services:
   srvbox:
     image: lollipopkit/srvbox_monitor:latest
     container_name: srvbox
+    network_mode: host
     volumes:
       - ./config:/root/.config/server_box
     environment:
@@ -48,9 +49,12 @@ services:
       # - SBM_TLS_CRT=/root/.config/server_box/cert.pem
       # TLS Key
       # - SBM_TLS_KEY=/root/.config/server_box/key.pem
-    ports:
-      - 3770:3770
 ```
+**Attention**:
+- To ensure that the server can read the network interface normally, you need to ensure that `network_mode` is `host`.
+- Please edit this file according to your needs, and pay attention to the comments.
+- If port 3770 is occupied, you can change it to another port by modifying `SBM_ADDR`.
+
 Choose a directory you like, write the above content into `docker-compose.yml` and run `docker compose up -d`.
 
 ##### Update
@@ -122,6 +126,7 @@ Here is a complete example of the server configuration, you need to modify it ac
     "interval": "7s",
     // Rate limiter for msg push
     // eg: 3/1m (3 times every minute), 1/10s (1 time every 10 seconds)
+    // If you set it too low, messages may be delayed
     "rate": "1/10s",
     // Name of this server
     "name": "Server 1",
@@ -157,6 +162,7 @@ Here is a complete example of the server configuration, you need to modify it ac
             // speed only support per second
             "threshold": ">=7.7m/s",
             // network interface name
+            // if empty, will use all network interfaces
             "matcher": "eth0"
         },
         {
@@ -171,6 +177,7 @@ Here is a complete example of the server configuration, you need to modify it ac
             "threshold": ">=77.7%",
             // mount point or filesystem
             // you can use `df -h` to get all valid matchers
+            // If you use docker, you need run `df -h` in the container
             "matcher": "/dev/sda1"
         },
         {
