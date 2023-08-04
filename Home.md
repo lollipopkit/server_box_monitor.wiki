@@ -8,8 +8,12 @@ In order to make full use of the functions of this project, you need to take the
     - [Docker compose](#docker-compose)
       - [Install and run](#install-and-run)
       - [Update](#update)
-    - [Executable](#executable)
+    - [One click script](#one-click-script)
       - [Install](#install)
+      - [Uninstall](#uninstall)
+      - [Upgrade](#upgrade)
+    - [Executable](#executable)
+      - [Install](#install-1)
       - [Running continuously](#running-continuously)
       - [Update](#update-1)
     - [Confirm running](#confirm-running)
@@ -23,6 +27,7 @@ In order to make full use of the functions of this project, you need to take the
 ## Welcome
 There are many ways:
 - [Docker compose](#docker-compose)
+- [One click script](#one-click-script)
 - [Executable](#executable)
 
 ## Config
@@ -61,8 +66,19 @@ Choose a directory you like, write the above content into `docker-compose.yml` a
 - `docker rm srvbox -f && docker rmi lollipopkit/srvbox_monitor:latest` to delete old image. 
 - `docker compose up -d` to run with new image.
 
-#### Executable
+#### One click script
+##### Install
+The following command will install newest versiion and config `systemd`.
+You need operate according to the prompts (input 1 to install).
+```sh
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh
+```
+##### Uninstall
+Run above command again and select `Uninstall` (2).
+##### Upgrade
+Uninstall and install again.
 
+#### Executable
 ##### Install
 - If you have `go` installed, you can run `go install github.com/lollipopkit/server_box_monitor@latest`
 - If you don't have `go` installed, you can download the binary from [release page](https://github.com/lollipopkit/server_box_monitor/releases)
@@ -221,7 +237,6 @@ Here is a complete example of the server configuration, you need to modify it ac
                 // UPPERCASED HTTP method
                 "method": "POST",
                 // Body for the request
-                // {{key}} and {{value}} will be replaced with the key and value of the check result
                 "body": {
                     "action": "send_group_msg",
                     "params": {
