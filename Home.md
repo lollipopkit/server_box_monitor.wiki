@@ -68,15 +68,20 @@ Choose a directory you like, write the above content into `docker-compose.yml` a
 
 #### One click script
 ##### Install
-The following command will install newest versiion and config `systemd`.
-You need operate according to the prompts (input 1 to install).
+- The following command will install newest version for `root` and config `systemd`.
+- If you want to install as `rootless` or `docker`, please refer to other instructions.
+
 ```sh
-curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -- install
 ```
 ##### Uninstall
-Run above command again and select `Uninstall` (2).
+```sh
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -- install
+```
 ##### Upgrade
-Uninstall and install again.
+```sh
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -- upgrade
+```
 
 #### Executable
 ##### Install
