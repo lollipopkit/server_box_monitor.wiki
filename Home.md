@@ -22,6 +22,7 @@ In order to make full use of the functions of this project, you need to take the
     - [iOS Push](#ios-push)
     - [iOS Home Widget](#ios-home-widget)
     - [Android home widget](#android-home-widget)
+  - [watchOS App](#watchos-app)
 
 
 ## Welcome
@@ -331,6 +332,8 @@ In order to use App push, you need to get a Token in the App, you can find it in
 Attention:
 - You can repeat the above steps to add multiple widgets, each widget can use a different link, which can display the status of different servers.
 - Because of iOS restrictions, the fastest refresh rate is half an hour
+  + You can set `Auto refresh home widget` to true in App settings page, then the widget will refresh when the app is opened
+  + iOS 17+ support interactve widget, you can click the widget to refresh manually (https://github.com/lollipopkit/flutter_server_box/issues/82)
 
 #### Android home widget
 1. Add home widget
@@ -343,3 +346,16 @@ Attention:
 
 Attention：
 - You can repeat the above steps to add multiple widgets, each widget can use a different link, which can display the status of different servers. You need to config urls (Step 4) likes: `{"17": "https://example.com/status", "18": "https://xxx.xx/status"}`
+
+### watchOS App
+1. Open the settings page of iPhone app, click `iOS Settings` - `Watch app`
+2. Add `urls` to the json. The compelete json likes:
+   ```json
+   {
+       "urls": [
+           "https://server1.srvbox.example.com/status",
+           "https://server2.srvbox.example.com/status"
+       ]
+   }
+   ```
+3. Click `ok` button in the bottom right corner, wait for the watch app to refresh
