@@ -127,7 +127,7 @@ You need manually update the executable file.
 Before the next section, you need to confirm that the service is running, you can confirm it in the following ways:
 - If you are using `Docker`: `docker logs srvbox`
 - If you are using `systemd`: such as `systemctl status srvbox`
-- Web access `http://DEVICE_IP:3770` (If you have modified the listening address, please replace it yourself)
+- Web access `http://DEVICE_IP:3770/status` (If you have modified the listening address, please replace it yourself)
 
 If there is a display similar to the below, it means that the service has been successfully started and you can continue to the next step.
 ![Web display](imgs/docker_suc.png)
