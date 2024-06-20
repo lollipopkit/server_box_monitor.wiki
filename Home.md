@@ -2,42 +2,29 @@ English | [简体中文](主页)
 
 
 In order to make full use of the functions of this project, you need to take the following steps:
-- [Welcome](#welcome)
-- [Config](#config)
-  - [Server end](#server-end)
-    - [Docker compose](#docker-compose)
-      - [Install and run](#install-and-run)
-      - [Update](#update)
-    - [One click script](#one-click-script)
-      - [Install](#install)
-      - [Uninstall](#uninstall)
-      - [Upgrade](#upgrade)
-    - [Executable](#executable)
-      - [Install](#install-1)
-      - [Running continuously](#running-continuously)
-      - [Update](#update-1)
-    - [Confirm running](#confirm-running)
-    - [Server config](#server-config)
-  - [App](#app)
-    - [iOS Push](#ios-push)
-    - [iOS Home Widget](#ios-home-widget)
-    - [Android home widget](#android-home-widget)
-  - [watchOS App](#watchos-app)
+- [Install](#install)
+  - [Docker compose](#docker-compose)
+    - [Install and run](#install-and-run)
+    - [Update](#update)
+  - [One click script](#one-click-script)
+    - [Install](#install-1)
+    - [Uninstall](#uninstall)
+    - [Upgrade](#upgrade)
+  - [Executable](#executable)
+    - [Install](#install-2)
+    - [Running continuously](#running-continuously)
+    - [Update](#update-1)
+- [Confirm running](#confirm-running)
+- [Fill server config](#fill-server-config)
 
 
-## Welcome
-There are many ways:
-- [Docker compose](#docker-compose)
-- [One click script](#one-click-script)
-- [Executable](#executable)
+## Install
 
-## Config
+About app config, please refer to App Wiki.
 
-### Server end
+### Docker compose
 
-#### Docker compose
-
-##### Install and run
+#### Install and run
 ```yaml
 version: "3.0"
 services:
@@ -63,33 +50,33 @@ services:
 
 Choose a directory you like, write the above content into `docker-compose.yml` and run `docker compose up -d`.
 
-##### Update
+#### Update
 - `docker rm srvbox -f && docker rmi lollipopkit/srvbox_monitor:latest` to delete old image. 
 - `docker compose up -d` to run with new image.
 
-#### One click script
-##### Install
+### One click script
+#### Install
 - The following command will install newest version for `root` and config `systemd`.
 - If you want to install as `rootless` or `docker`, please refer to other instructions.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -x -- install
 ```
-##### Uninstall
+#### Uninstall
 ```sh
-curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -- install
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -x -s -- install
 ```
-##### Upgrade
+#### Upgrade
 ```sh
-curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -s -- upgrade
+curl -fsSL https://raw.githubusercontent.com/lollipopkit/server_box_monitor/main/install.sh | sh -x -s -- upgrade
 ```
 
-#### Executable
-##### Install
+### Executable
+#### Install
 - If you have `go` installed, you can run `go install github.com/lollipopkit/server_box_monitor@latest`
 - If you don't have `go` installed, you can download the binary from [release page](https://github.com/lollipopkit/server_box_monitor/releases)
 
-##### Running continuously
+#### Running continuously
 If you are using the executable file, you probably want it to run continuously. It is recommended to use `systemd`:
 - Example (Read comment!)：
   ```conf
@@ -105,7 +92,7 @@ If you are using the executable file, you probably want it to run continuously. 
   RestartSec=5s
   # Make sure the path is correct
   ExecStart=/usr/bin/server_box_monitor
-  # Please change 'xxx' to your username
+  # /home/xxx is your home directory
   WorkingDirectory=/home/xxx/.config/server_box
   
   [Install]
@@ -114,16 +101,16 @@ If you are using the executable file, you probably want it to run continuously. 
 - Rootless
   - Copy file to `~/.config/systemd/user/srvbox.service`
   - Run `systemctl --user enable --now srvbox`
-  - You can run `sudo loginctl enable-linger $USER` to make the servicerun after logout
+  - You can run `sudo loginctl enable-linger $USER` to make the service run after logout
 - Rootful
   - Copy file to `/etc/systemd/system/srvbox.service`
   - Uncomment `User` in the file
   - Run `systemctl enable --now srvbox`
 
-##### Update
+#### Update
 You need manually update the executable file.
 
-#### Confirm running
+## Confirm running
 Before the next section, you need to confirm that the service is running, you can confirm it in the following ways:
 - If you are using `Docker`: `docker logs srvbox`
 - If you are using `systemd`: such as `systemctl status srvbox`
@@ -132,7 +119,7 @@ Before the next section, you need to confirm that the service is running, you ca
 If there is a display similar to the below, it means that the service has been successfully started and you can continue to the next step.
 ![Web display](imgs/docker_suc.png)
 
-#### Server config
+## Fill server config
 
 Different installation methods, the configuration file is in different paths:
 - Executable: `~/.config/server_box/config.json`
@@ -302,60 +289,3 @@ Here is a complete example of the server configuration, you need to modify it ac
     ]
 }
 ```
-
-### App
-
-#### iOS Push
-In order to use App push, you need to get a Token in the App, you can find it in the settings page of the App.
-
-**Attention**: **Self-compiled version** (non-AppStore version) cannot use the App push service provided by **this project**, you need to **modify** the source code of this project and compile it yourself, or build your own push service.
-
-#### iOS Home Widget
-1. Add home widget
-2. Long press the widget and click `Edit Widget`
-3. Input `Url`，such as `https://server1.srvbox.example.com/status`
-   - Url must end with `/status`, this is the api for getting status
-   - Due to Apple's security policy, you must use https
-   - If you don't know how to use reverse proxy and https, I recommend learning to use:
-     -  `caddy` will automatically configure https:
-        ```
-        # Make sure your domain name has been resolved to the target server, and replace the domain name below with your domain name
-        # And replace DEVICE_IP with the IP of your server, if you install it on "localhost", please use 127.0.0.1
-        server1.srvbox.example.com {
-              reverse_proxy 127.0.0.1:3770
-        }
-        ```
-     - Via `tailscale` access internal network service: `https://server1:3770/status` (`server1` is the hostname provided by `tailscale`'s `Magic DNS`)
-   - You can use the internal network address
-4. Go back to the home screen
-
-Attention:
-- You can repeat the above steps to add multiple widgets, each widget can use a different link, which can display the status of different servers.
-- Because of iOS restrictions, the fastest refresh rate is half an hour
-  + You can set `Auto refresh home widget` to true in App settings page, then the widget will refresh when the app is opened
-  + iOS 17+ support interactve widget, you can click the widget to refresh manually (https://github.com/lollipopkit/flutter_server_box/issues/82)
-
-#### Android home widget
-1. Add home widget
-2. Remember the `ID` display on the widget
-3. Open the app settings page, click `Config home widget link`
-4. Input with this format `{"ID1": "URL1", "ID2": "URL2"}`
-   - eg: `{"17": "https://example.com/status"}`
-5. Save
-6. Back to home screen, and click the widget to refresh.
-
-Attention：
-- You can repeat the above steps to add multiple widgets, each widget can use a different link, which can display the status of different servers. You need to config urls (Step 4) likes: `{"17": "https://example.com/status", "18": "https://xxx.xx/status"}`
-
-### watchOS App
-1. Open the settings page of iPhone app, click `iOS Settings` - `Watch app`
-2. Add `urls` to the json. The compelete json likes:
-   ```json
-   {
-       "urls": [
-           "https://server1.srvbox.example.com/status",
-           "https://server2.srvbox.example.com/status"
-       ]
-   }
-   ```
-3. Click `ok` button in the bottom right corner, wait for the watch app to refresh
