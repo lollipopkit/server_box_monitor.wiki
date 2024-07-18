@@ -31,7 +31,8 @@ services:
   srvbox:
     image: lollipopkit/srvbox_monitor:latest
     container_name: srvbox
-    network_mode: host
+    ports:
+      - 3770:3770
     volumes:
       - ./config:/root/.config/server_box
     environment:
